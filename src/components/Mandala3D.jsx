@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { useIsDesktop } from './useIsDesktop.js';
 import { CanvasTexture, Color, DoubleSide, Object3D, SRGBColorSpace, Vector3 } from 'three';
 
 // Eje de inclinación de cada anillo al hacer scroll (rad a scroll máximo) y giro propio (rad/s).
@@ -302,8 +303,35 @@ function Oriented({ orientation, still, children }) {
 // lectores de pantalla. El ratón se lee desde window solo para el efecto de partículas.
 export default function Mandala3D({ color, peak, vivid, still, patterns, orientation }) {
   const mobile = window.innerWidth <= 660;
-  const radii = mobile ? [130, 170, 210] : [300, 385, 470];
+  // Mismo tamaño en teléfono que en PC: los anillos llenan el espacio de arriba y abajo del inicio.
+  const radii = [300, 385, 470];
   const pointer = useRef({ x: 0, y: 0, active: false });
+  const desktop = useIsDesktop();
+  const box = useRef(null);
+
+  // Táctil: la mandala se queda en su sitio del inicio (sube con él) hasta que queda el último
+  // 25% del bloque; ahí baja para alcanzar al usuario justo al llegar a "Sobre mí" y desde ese
+  // punto queda fija de fondo hasta el pie de página. En PC sigue siempre fija.
+  useEffect(() => {
+    const el = box.current;
+    if (desktop || !el) return;
+    const home = document.querySelector('.container-home');
+    const update = () => {
+      const y = window.scrollY;
+      const end = home ? home.offsetTop + home.offsetHeight : window.innerHeight;
+      const start = end * 0.75;
+      const offset = y <= start ? -y : y < end ? -3 * (end - y) : 0;
+      el.style.transform = offset ? `translateY(${offset}px)` : '';
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      el.style.transform = '';
+    };
+  }, [desktop]);
 
   useEffect(() => {
     const move = (e) => Object.assign(pointer.current, { x: e.clientX, y: e.clientY, active: true });
@@ -317,7 +345,7 @@ export default function Mandala3D({ color, peak, vivid, still, patterns, orienta
   }, []);
 
   return (
-    <div className="mandala-3d" aria-hidden="true">
+    <div ref={box} className="mandala-3d" aria-hidden="true">
       <Canvas camera={{ position: [0, 0, 10], fov: 50 }} dpr={[1, 2]} gl={{ alpha: true }}>
         <Oriented orientation={orientation.all} still={still}>
           {patterns.map((chars, i) => (

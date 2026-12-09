@@ -297,9 +297,6 @@
 .mandala-help__body .minigame-btn{ justify-self: end; }
 
 /* Solo en PC (ratón/trackpad): en teléfonos y tablets no hay teclado para usarla */
-@media not ((hover: hover) and (pointer: fine)){
-    .mandala-terminal{ display: none; }
-}
 @media (prefers-reduced-motion: reduce){
     .mandala-terminal__prompt label{ animation: none; }
 }
@@ -329,3 +326,21 @@
 /* Color de marca al pasar el ratón: Git naranja, LinkedIn azul (inicio y pie de página) */
 .social-item a[aria-label="GitHub"]:is(:hover, :focus-visible) svg{ fill: #f05032; }
 .social-item a[aria-label="LinkedIn"]:is(:hover, :focus-visible) svg{ fill: #0a66c2; }
+
+/* --- Inicio en teléfono: alto de la pantalla real (svh, sin la barra del navegador), sin el
+   alto fijo de 700px que dejaba un hueco. --- */
+@media (max-width: 660px){
+    /* La página ya empieza bajo la cabecera (60px): el inicio ocupa justo el resto de la pantalla */
+    .container-home{ height: auto; min-height: calc(100svh - 60px); max-height: none; padding: 0; }
+    .home-grid{
+        height: auto;
+        min-height: calc(100svh - 60px);
+        justify-content: center;
+        gap: 28px;
+        padding: 24px 0;
+        box-sizing: border-box;
+    }
+    .container-intro{ height: auto; gap: 18px; }
+    .container-social-media{ height: auto; }
+    .social-item{ height: auto; justify-content: center; gap: 56px; }
+}

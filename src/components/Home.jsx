@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { SocialLinks } from './icons.jsx';
 import MandalaTerminal from './MandalaTerminal.jsx';
+import { useIsDesktop } from './useIsDesktop.js';
 
 function Roles() {
   const { t } = useTranslation();
@@ -36,6 +37,7 @@ function Roles() {
 
 export default function Home({ patterns, onPatternsChange, orientation, onOrientationChange }) {
   const { t } = useTranslation();
+  const desktop = useIsDesktop();
 
   return (
     <section className="container container-home">
@@ -49,8 +51,9 @@ export default function Home({ patterns, onPatternsChange, orientation, onOrient
         </div>
         <div className="scroll-home">{t('home.scroll')}</div>
       </div>
-      <MandalaTerminal patterns={patterns} onChange={onPatternsChange}
-        orientation={orientation} onOrientationChange={onOrientationChange} />
+      {/* Sin teclado ni pantalla grande no tiene sentido: solo en PC */}
+      {desktop && <MandalaTerminal patterns={patterns} onChange={onPatternsChange}
+        orientation={orientation} onOrientationChange={onOrientationChange} />}
     </section>
   );
 }

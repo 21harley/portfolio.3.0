@@ -320,3 +320,45 @@
 .card-proyect__placeholder i{ font-size: 3rem; opacity: 0.85; }
 .card-proyect__placeholder span{ font-size: 0.75rem; color: var(--color-background-four); }
 
+
+/* Esqueleto: brillo mientras carga la vista previa (la imagen o la app lo tapan al llegar) */
+.card-proyect__preview{
+    background-image: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--color-background-three) 8%, transparent) 50%, transparent 70%);
+    background-size: 200% 100%;
+    animation: skeleton-shine 1.4s linear infinite;
+}
+@keyframes skeleton-shine{ from{ background-position: 150% 0; } to{ background-position: -50% 0; } }
+
+/* --- Táctil (teléfono / tablet): sin hover --- */
+@media (hover: none){
+    /* El toque deja el :hover pegado: sin salto de la card */
+    .card-proyect:hover{ transform: none; box-shadow: 0 4px 10px rgba(0,0,0,0.25); }
+    /* La baraja se ve abierta desde el principio (no hay ratón que la abra) */
+    .tech-deck .tech-card{
+        margin-left: min(-4px, calc((112px - 28px * var(--n)) / (var(--n) - 1)));
+        transform: rotate(calc(var(--tilt) / 3));
+    }
+    .tech-deck .tech-card:first-child{ margin-left: 0; }
+}
+
+/* --- Teléfono: los proyectos en un carrusel que se desliza de lado, en vez de una
+   columna de ~6000px --- */
+@media (max-width: 660px){
+    .container-proyects{
+        display: flex;
+        gap: 14px;
+        width: 100%;
+        padding: 6px 8vw 18px;
+        box-sizing: border-box;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 8vw;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+    }
+    .container-proyects::-webkit-scrollbar{ display: none; }
+    .container-proyects > .card-proyect{ flex: 0 0 84%; scroll-snap-align: center; }
+}
+@media (prefers-reduced-motion: reduce){
+    .card-proyect__preview{ animation: none; }
+}

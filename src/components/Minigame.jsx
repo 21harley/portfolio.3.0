@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { result } from '../utils/ticTacToe.js';
 import { reveal } from './reveal.js';
+import { useIsDesktop } from './useIsDesktop.js';
 
 const GAME_URL = 'https://mr-do-raylib-web-assembly.vercel.app';
 const REPO_URL = 'https://github.com/21harley/Mr_Do_Raylib_WebAssembly';
@@ -11,7 +12,6 @@ const SCROLL_KEYS = ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
 
 // PC = ratón o trackpad (puntero fino que puede hacer hover). Teléfonos y tablets no
 // tienen teclado ni pantalla para Mr. Do, así que ahí solo se ofrece el minijuego JS.
-const isDesktop = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 function TicTacToe() {
   const { t } = useTranslation();
@@ -97,8 +97,9 @@ function GameModal({ onClose }) {
 
 export default function Minigame() {
   const { t } = useTranslation();
-  const [desktop] = useState(isDesktop);
-  const [tab, setTab] = useState(desktop ? 'mrdo' : 'js');
+  const desktop = useIsDesktop();
+  const [picked, setTab] = useState('mrdo');
+  const tab = desktop ? picked : 'js'; // Mr. Do solo en PC
   const [playing, setPlaying] = useState(false);
   const closeGame = useCallback(() => setPlaying(false), []);
 

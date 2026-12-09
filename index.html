@@ -1,14 +1,82 @@
 <!DOCTYPE html>
-<html lang="en" id="up">
+<html lang="es" id="up">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portafolio de John Harley Llanes Escobar - Full Stack Developer" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Portafolio 3.0 - John Llanes</title>
+    <meta name="description" content="Portafolio de John Harley Llanes Escobar - Full Stack Developer" />
+    <meta name="author" content="John Harley Llanes Escobar" />
+    <link rel="canonical" href="https://johnllanes.dev/" />
+    <link rel="icon" type="image/jpeg" href="/img/harley-avatar.jpg" />
+    <link rel="apple-touch-icon" href="/img/harley-avatar.jpg" />
+    <meta name="theme-color" content="#0f1014" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+
+    <!-- Vista previa al compartir el enlace (Telegram, WhatsApp, LinkedIn, X...) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="John Llanes" />
+    <meta property="og:url" content="https://johnllanes.dev/" />
+    <meta property="og:title" content="Portafolio 3.0 - John Llanes" />
+    <meta property="og:description" content="Portafolio de John Harley Llanes Escobar - Full Stack Developer" />
+    <meta property="og:image" content="https://johnllanes.dev/img/harley-avatar.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="600" />
+    <meta property="og:image:height" content="600" />
+    <meta property="og:image:alt" content="Foto de John Harley Llanes Escobar" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="profile:first_name" content="John Harley" />
+    <meta property="profile:last_name" content="Llanes Escobar" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Portafolio 3.0 - John Llanes" />
+    <meta name="twitter:description" content="Portafolio de John Harley Llanes Escobar - Full Stack Developer" />
+    <meta name="twitter:image" content="https://johnllanes.dev/img/harley-avatar.jpg" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" />
+
+    <!-- Tema antes de pintar: el esqueleto ya sale en claro u oscuro, sin destello -->
+    <script>
+      try {
+        var t = localStorage.getItem('theme');
+        var dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.boot = dark ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
+    <style>
+      /* Esqueleto de carga: se ve hasta que React monta la página y lo reemplaza. */
+      /* Variables solo para el esqueleto: al cambiar de tema después no quedan restos. */
+      html[data-boot='dark'] { --sk-bg: #0f1014; --sk: #1b1d25; --sk-hi: #2c303a; }
+      html[data-boot='light'] { --sk-bg: #ffffff; --sk: #eef1f4; --sk-hi: #f8f9fb; }
+      .boot { position: fixed; inset: 0; z-index: 9999; background: var(--sk-bg); display: grid; grid-template-rows: 60px 1fr; }
+      .boot__bar { background: var(--sk); }
+      .boot__hero { display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; }
+      .boot__line {
+        height: 18px; width: min(320px, 70vw); border-radius: 6px;
+        background: linear-gradient(100deg, var(--sk) 30%, var(--sk-hi) 50%, var(--sk) 70%);
+        background-size: 200% 100%;
+        animation: boot-shine 1.4s linear infinite;
+      }
+      .boot__line--title { height: 34px; width: min(420px, 80vw); margin-bottom: 18px; }
+      .boot__line--short { width: min(220px, 55vw); }
+      .boot__line--gap { margin-top: 28px; }
+      @keyframes boot-shine { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+      @media (prefers-reduced-motion: reduce) { .boot__line { animation: none; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot" aria-busy="true" aria-label="Cargando…">
+        <div class="boot__bar"></div>
+        <div class="boot__hero">
+          <div class="boot__line boot__line--title"></div>
+          <div class="boot__line boot__line--short"></div>
+          <div class="boot__line"></div>
+          <div class="boot__line boot__line--short"></div>
+          <div class="boot__line boot__line--gap"></div>
+          <div class="boot__line"></div>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

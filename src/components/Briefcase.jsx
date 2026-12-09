@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { FILTERS, PROJECTS, TECH_NAMES, repoPath } from '../data/projects.js';
 import { reveal } from './reveal.js';
 import { useModalLock } from './useModalLock.js';
+import { useIsDesktop } from './useIsDesktop.js';
 
 // GitHub no se deja incrustar en iframe: pedimos el README ya renderizado a la API.
 // ponytail: API sin token = 60 peticiones/hora por IP; solo se pide al abrir el modal.
@@ -105,9 +106,12 @@ function ProjectModal({ project, onClose }) {
 
 function Preview({ project, title }) {
   const [imgFailed, setImgFailed] = useState(false);
+  // En teléfono/tablet no se cargan las apps en vivo (una web completa por card es muy pesado):
+  // se muestra la imagen del repo y la app se abre desde el modal.
+  const live = useIsDesktop() && project.page;
   return (
     <div className="card-proyect__preview" aria-hidden="true">
-      {project.page ? (
+      {live ? (
         <iframe src={project.page} title={title} loading="lazy" tabIndex={-1} />
       ) : imgFailed ? (
         <div className="card-proyect__placeholder">
