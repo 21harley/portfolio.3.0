@@ -53,7 +53,20 @@ function ThemeToggle({ dark, onToggle }) {
 export default function Header({ dark, onToggleTheme }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
+  // Salto a sección calculado a mano: las secciones aún no reveladas llevan translateY(40px)
+  // (reveal.js) y el salto nativo apuntaba a esa posición falsa; al revelarse subían 40px y
+  // quedaban bajo el header. offsetTop ignora transforms. El overflow se libera antes de
+  // desplazar para que el cierre del menú no corte el scroll suave.
+  const go = (e, href) => {
+    e.preventDefault();
+    document.documentElement.style.overflow = '';
+    setOpen(false);
+    history.pushState(null, '', href);
+    let y = 0;
+    for (let el = document.querySelector(href); el; el = el.offsetParent) y += el.offsetTop;
+    const header = document.querySelector('.header').offsetHeight;
+    window.scrollTo({ top: href === '#up' ? 0 : y - header, behavior: 'smooth' });
+  };
 
   // Con el menú abierto la página de fondo no debe desplazarse.
   useEffect(() => {
@@ -66,7 +79,7 @@ export default function Header({ dark, onToggleTheme }) {
         <nav className="nav">
           <ul className="nav-ul">
             {LINKS.map(([href, key, cls]) => (
-              <li key={href} className={cls}><a className="nav-ul__a" href={href}>{t(key)}</a></li>
+              <li key={href} className={cls}><a className="nav-ul__a" href={href} onClick={(e) => go(e, href)}>{t(key)}</a></li>
             ))}
             <li className="nav-ul__select"><LangSelect /></li>
             <li className="nav-ul__color"><ThemeToggle dark={dark} onToggle={onToggleTheme} /></li>
@@ -83,7 +96,7 @@ export default function Header({ dark, onToggleTheme }) {
         <ul className="nav-ul-movil">
           {LINKS.slice(1).map(([href, key], i) => (
             <li key={href} style={{ '--i': i }}>
-              <a className="nav-movil__a" href={href} onClick={close}>{t(key)}</a>
+              <a className="nav-movil__a" href={href} onClick={(e) => go(e, href)}>{t(key)}</a>
             </li>
           ))}
         </ul>

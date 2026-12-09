@@ -97,8 +97,10 @@
 .nav-movil__a{
     display: flex;
     align-items: center;
-    min-height: 56px;
-    font-size: 1.35rem;
+    /* Escala con el alto de la pantalla: en teléfonos largos o tablets las filas
+       crecen y llenan el panel en vez de dejar hueca la parte inferior. */
+    min-height: clamp(56px, 14dvh, 140px);
+    font-size: clamp(1.35rem, min(6vw, 4.5dvh), 2.75rem);
     font-weight: 700;
     text-decoration: none;
     color: var(--color-background-three);
