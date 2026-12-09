@@ -1,0 +1,11 @@
+// Cloudflare Workers (static assets). `npm run deploy` construye y publica dist/.
+// Para Cloudflare Pages vía Git: build command `npm run build`, output `dist`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "potafolio-3",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

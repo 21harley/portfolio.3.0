@@ -1,0 +1,331 @@
+.container-home{
+    background-color: var(--color-background-cero);
+    position: relative;
+    overflow: hidden;
+    height: 100vh;
+    min-height: 700px;
+    max-height: 700px;
+}
+.home-grid{
+    width: 100%;
+    height: 90%;
+    margin: 0px;
+    margin-bottom: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container-intro{
+    width: 350px;
+    display: grid;
+    height: 350px;
+    margin: 0px 50px 0px 50px;
+    opacity: 0;
+    position: relative;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.container-intro h1{
+    font-size: 30px;
+}
+.container-intro hr{
+  height: 1px;
+} 
+.container-social-media,
+.container-social-media-footer{
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    width: 80px;
+    height: 50%;
+}
+.social-item{
+    height: 100%;
+   display: grid;
+}
+.social-item__li{
+    height: 30px;
+    width: 30px;
+    margin: 10px 0px 10px 0px;
+    border-radius: 50%;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.social-item__li:hover{
+    transform: scale(1.3) translateY(-3px);
+}
+.social-item__li a[style*="display:none"] {
+    display: none !important;
+}
+.social-item__li:has(a[href*="dribbble"]) {
+    display: none !important;
+}
+.social-item__li svg{
+    fill:var(--color-background-three);
+    height: 30px;
+    width: 30px;
+    transition: fill 0.3s ease;
+}
+.social-item__li:hover svg{
+    fill: var(--color-background-four);
+}
+
+.cursor-class{
+    animation-name: cursor;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+    color:var(--color-background-four);
+}
+.scroll-home{
+    width: 100px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    transform: rotate(90deg);
+    position:absolute;
+    bottom: 70px;
+    left: max(0px, calc(50% - 600px));
+    animation-name: inter;
+    animation-duration: 6s;
+    animation-timing-function:linear;
+    animation-iteration-count: infinite;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+@keyframes inter{
+  0%{
+    transform: rotate(90deg) translateX(-40px);
+  }
+  50%{
+    transform: rotate(90deg) translateX(40px);
+  }
+  100%{
+    transform: rotate(90deg) translateX(-40px);
+  }
+}
+@keyframes cursor{
+   0%{
+    color:var(--color-background-four);
+   }
+   100%{
+    color:var(--color-background-three);
+   }
+}
+@media  screen and (min-width: 0px) and (max-width:660px ){
+    .home-grid{
+        display: flex;
+        flex-direction: column-reverse;
+        height: 100%;
+        margin: auto;
+        top: 20%;
+    }
+    .container-intro{
+        width: 90%;
+        height: 33%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        height: 350px;
+        margin: 0 auto;
+    }
+    .social-item{
+        display: flex;
+        list-style: none;
+        height: 100%;
+        width: 100%;
+        align-items: center;
+        justify-content: space-evenly;
+    }
+    .container-social-media{
+        width: 100%;
+        height: 33%;
+        display: grid;
+        grid-template-columns: 100%;
+    }
+    .scroll-home{
+        display: none;
+    }
+}
+
+@media  screen and (min-width: 660px){
+    .container-social-media{
+        list-style: none;
+        position: absolute;
+        left: max(20px, calc(50% - 550px));
+    }
+    .social-item{
+        list-style: none;
+    }
+    .social-item__li{
+       padding: 0px;
+    }
+}
+/* --- Roles (antes estilos inline en IntroMenssage.js) --- */
+.roles {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: fit-content;
+    margin: 0 auto;
+    gap: 8px;
+    padding: 10px 0;
+}
+.role-option { font-size: 1rem; font-weight: bold; }
+.role-option .cursor { margin-right: 15px; }
+.blink-cursor { animation: blink 0.5s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* --- Mandala 3D (three.js) de fondo: solo visual --- */
+.mandala-3d {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+/* El contenido va encima y las secciones dejan ver el fondo */
+#root > main,
+#root > footer { position: relative; z-index: 1; }
+#root .container-home,
+#root .container-about-me,
+#root .container-briefcase,
+#root .container-miniGame,
+#root .container-contact { background-color: transparent; }
+
+/* --- Terminal de la mandala --- */
+.mandala-terminal{
+    position: absolute;
+    right: max(16px, calc(50% - 600px));
+    bottom: 40px;
+    z-index: 2;
+    width: 300px;
+    text-align: left;
+    font-size: 0.8rem;
+    background-color: color-mix(in srgb, var(--color-background-one) 88%, transparent);
+    border: 1px solid var(--color-background-two);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+}
+.mandala-terminal__bar{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background-color: var(--color-background-five);
+    border-bottom: 1px solid var(--color-background-two);
+}
+.mandala-terminal__dots{ display: flex; gap: 5px; }
+.mandala-terminal__dots i{ width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; }
+.mandala-terminal__dots i:nth-child(2){ background: #febc2e; }
+.mandala-terminal__dots i:nth-child(3){ background: #28c840; }
+.mandala-terminal__title{ flex: 1; color: var(--color-background-four); font-weight: 700; }
+.mandala-terminal__bar button,
+.mandala-terminal__rings button{
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border: 1px solid var(--color-background-two);
+    border-radius: 6px;
+    background: none;
+    color: var(--color-background-three);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.mandala-terminal__bar button:hover,
+.mandala-terminal__rings button:hover{ background-color: var(--color-background-two); }
+.mandala-terminal__rings button.is-active{
+    border-color: var(--term-accent);
+    background-color: var(--term-accent);
+    color: var(--color-background-cero);
+}
+.mandala-terminal__screen{ padding: 10px; display: grid; gap: 8px; }
+.mandala-terminal__rings{ display: flex; align-items: center; gap: 6px; color: var(--color-background-four); }
+.mandala-terminal__rings > span{ color: var(--term-accent); font-weight: 700; }
+.mandala-terminal__log{ min-height: 2.6em; display: grid; align-content: end; gap: 2px; }
+.mandala-terminal__log p{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mandala-terminal__log .is-ok{ color: var(--term-accent); }
+.mandala-terminal__log .is-err{ color: #ff6b6b; white-space: normal; }
+.mandala-terminal__prompt{ display: flex; align-items: center; gap: 6px; }
+.mandala-terminal__prompt label{ font-weight: 700; color: var(--term-accent); animation: blink-prompt 1s steps(2) infinite; }
+.mandala-terminal__prompt input{
+    flex: 1;
+    min-width: 0;
+    padding: 4px 0;
+    border: none;
+    border-bottom: 1px dashed var(--color-background-two);
+    background: none;
+    color: var(--color-background-three);
+    font-size: 0.85rem;
+    caret-color: var(--term-accent);
+    outline: none;
+}
+.mandala-terminal__prompt input:focus{ border-bottom-color: var(--term-accent); }
+@keyframes blink-prompt{ 50%{ opacity: 0.3; } }
+
+/* Ayuda: <dialog> nativo (Esc y foco incluidos) */
+.mandala-help{
+    margin: auto;
+    width: min(780px, 92vw);
+    max-height: 90vh;
+    padding: 0;
+    color: var(--color-background-three);
+    background-color: var(--color-background-one);
+    border: 1px solid var(--color-background-two);
+    border-radius: 12px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    text-align: left;
+}
+.mandala-help[open]{ animation: modalScaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.mandala-help::backdrop{ background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); }
+.mandala-help__body{ padding: 20px 28px 22px; display: grid; gap: 14px; line-height: 1.5; font-size: 0.9rem; }
+.mandala-help__body ol{ padding-left: 1.2em; display: grid; gap: 6px; }
+.mandala-help__example{
+    padding: 8px 10px;
+    border-radius: 6px;
+    background-color: var(--color-background-cero);
+    color: var(--color-background-four);
+}
+.mandala-help__body .minigame-btn{ justify-self: end; }
+
+/* Solo en PC (ratón/trackpad): en teléfonos y tablets no hay teclado para usarla */
+@media not ((hover: hover) and (pointer: fine)){
+    .mandala-terminal{ display: none; }
+}
+@media (prefers-reduced-motion: reduce){
+    .mandala-terminal__prompt label{ animation: none; }
+}
+
+/* Guía de orientación en ASCII (estilo Blender) dentro de la terminal */
+.mandala-gizmo{
+    justify-self: center;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    outline: none; /* con ratón no; con teclado lo pone :focus-visible */
+    border-radius: 50%;
+}
+.mandala-gizmo:active{ cursor: grabbing; }
+.mandala-gizmo:focus-visible{ outline: 1px dashed var(--color-background-three); outline-offset: 2px; }
+.mandala-gizmo text{
+    font: 700 11px 'Courier New', Courier, monospace;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+.mandala-gizmo .mandala-gizmo__rim{ fill: var(--color-background-two); font-weight: 400; }
+.mandala-gizmo:hover .mandala-gizmo__rim{ fill: var(--color-background-four); }
+.mandala-gizmo .mandala-gizmo__tip{ font-size: 12px; }
+.mandala-gizmo .mandala-gizmo__center{ fill: var(--color-background-four); }
+.mandala-gizmo__axis{ cursor: pointer; }
+
+/* Color de marca al pasar el ratón: Git naranja, LinkedIn azul (inicio y pie de página) */
+.social-item a[aria-label="GitHub"]:is(:hover, :focus-visible) svg{ fill: #f05032; }
+.social-item a[aria-label="LinkedIn"]:is(:hover, :focus-visible) svg{ fill: #0a66c2; }

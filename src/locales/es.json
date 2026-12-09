@@ -1,0 +1,153 @@
+{
+  "nav": {
+    "up": "Arriba",
+    "about": "Sobre mí",
+    "briefcase": "Portafolio",
+    "minigame": "Mini juego",
+    "contact": "Contacto",
+    "language": "Idioma",
+    "menu": "Menú",
+    "themeLight": "Cambiar a tema claro",
+    "themeDark": "Cambiar a tema oscuro"
+  },
+  "home": {
+    "intro": "Hola, mucho gusto :D, sé bienvenido a mi Portafolio, espero puedas conocerme mejor y ver mis proyectos.",
+    "roles": [
+      "Desarrollador Full Stack",
+      "Desarrollador Web Frontend",
+      "Ingeniero de Software"
+    ],
+    "scroll": "Scroll >>>"
+  },
+  "about": {
+    "text": "Soy un Ingeniero en Informática y Desarrollador Full Stack con una sólida base autodidacta y experiencia en entornos de trabajo tanto presenciales como remotos. Especializado en los ecosistemas React/Next y Vue/Laravel. Mi perfil combina el desarrollo técnico con habilidades de diseño de UI (Figma) y experiencia docente en lenguajes como C/C++, Java y JavaScript. Me enfoco en escribir código limpio y escalable, y en resolver problemas complejos de manera eficiente.",
+    "cv": "Descarga CV",
+    "photoAlt": "Foto de John Llanes",
+    "cvView": "Ver CV",
+    "cvLang": {
+      "es": "Español",
+      "en": "Inglés"
+    },
+    "cvLoading": "Cargando CV…"
+  },
+  "briefcase": {
+    "description": "Descripción",
+    "repository": "Repositorio",
+    "page": "Página",
+    "filters": {
+      "Frontend": "Frontend",
+      "Backend": "Backend",
+      "Full-stack": "Full-stack",
+      "Desktop": "Escritorio",
+      "Mobile": "Móvil",
+      "All-items": "Todos"
+    },
+    "open": "Ver proyecto",
+    "app": "App",
+    "loading": "Cargando README…",
+    "readmeError": "No se pudo cargar el README.",
+    "newTab": "Abrir en otra pestaña",
+    "close": "Cerrar"
+  },
+  "projects": {
+    "jhFastYT": {
+      "title": "JhFastYT",
+      "desc": "App de escritorio en Python para descargar video y audio de YouTube con yt-dlp: cola de pendientes, historial y vista previa. Instalador para Windows."
+    },
+    "taskManager": {
+      "title": "Gestor de Tiempo",
+      "desc": "App Android (Expo + TypeScript) para gestionar tareas, eventos, dinero y tiempo de uso, sin internet y con datos cifrados."
+    },
+    "mateApp": {
+      "title": "MateApp",
+      "desc": "App educativa para aprender ecuaciones con una balanza: modo visual, paso a paso y cuentos narrados, con vidas y rachas."
+    },
+    "skillTesis": {
+      "title": "Skill Tesis UNET",
+      "desc": "Agent Skill (SKILL.md) con las normas de tesis de la UNET, portable a Claude Code, Codex, Gemini CLI y Cursor."
+    },
+    "semireys": {
+      "title": "Semireys",
+      "desc": "Aplicación full-stack con frontend en Angular y API en Laravel."
+    },
+    "mrDo": {
+      "title": "Mr. Do! Raylib WebAssembly",
+      "desc": "Juego arcade estilo Mr. Do! hecho en C con Raylib y compilado a WebAssembly para jugarlo en el navegador."
+    },
+    "storeManager": {
+      "title": "Store Manager FakeStoreAPI",
+      "desc": "Gestor de tienda de comercio electrónico utilizando React, TypeScript y FakeStoreAPI."
+    },
+    "personalPage": {
+      "title": "Prueba Técnica Página Personal",
+      "desc": "Proyecto de página personal desarrollado como prueba técnica utilizando TypeScript."
+    },
+    "todoLaravelVue": {
+      "title": "ToDo Laravel Vue (Prueba Técnica)",
+      "desc": "Presentación de prueba técnica utilizando PHP Laravel y Vue.js."
+    },
+    "census": {
+      "title": "Proyecto Censo Laravel",
+      "desc": "Proyecto de censo sobre enfermedades desarrollado usando el framework Laravel."
+    },
+    "postgresJava": {
+      "title": "Taller PostgreSQL Java",
+      "desc": "Programa que gestiona una base de datos con PostgreSQL y lo muestra con una interfaz en Java."
+    },
+    "crudAndroid": {
+      "title": "CRUD Fragment Android",
+      "desc": "Aplicación para Android implementando operaciones CRUD con Fragments en Kotlin."
+    },
+    "sanCristobal": {
+      "title": "Sistema Ruta San Cristóbal",
+      "desc": "Sistema de gestión de rutas de San Cristóbal con HTML, CSS, JS, PHP y SQL."
+    },
+    "sokoban": {
+      "title": "Sokoban en C",
+      "desc": "Sokoban en C utilizando estructuras, pasos por referencias y archivos."
+    }
+  },
+  "minigame": {
+    "mrDoTab": "Mr. Do (WASM)",
+    "jsTab": "Minijuego JS",
+    "mrDoDesc": "Recreación del clásico juego arcade Mr. Do! desarrollado en C con Raylib y compilado a WebAssembly.",
+    "play": "Ejecutar juego",
+    "repository": "Repositorio",
+    "close": "Cerrar juego",
+    "reset": "Reiniciar juego",
+    "turn": "Turno del jugador {{player}}",
+    "won": "¡El jugador {{player}} ha ganado!",
+    "draw": "¡Empate!"
+  },
+  "contact": {
+    "name": "nombre",
+    "email": "correo",
+    "opinion": "¿qué te pareció la página?",
+    "send": "enviar",
+    "chatHello": "¡Hola! 👋 Escríbeme por aquí y hablamos.",
+    "openChat": "Abrir chat",
+    "intro": "Completa los campos y envía tu mensaje."
+  },
+  "terminal": {
+    "ring": "anillo",
+    "all": "todos",
+    "placeholder": "Caracteres para la mandala",
+    "invalid": "Solo símbolos: nada de letras, números ni otros idiomas.",
+    "empty": "Escribe al menos un símbolo.",
+    "resetDone": "Mandala restaurada.",
+    "reset": "Restaurar mandala",
+    "help": "Ayuda",
+    "helpTitle": "¿Cómo funciona?",
+    "close": "Cerrar",
+    "helpSteps": [
+      "Elige el anillo en \"$ anillo\": 1 (interior), 2, 3 (exterior) o * para todos. Esa elección vale tanto para los símbolos como para la guía de ejes.",
+      "Escribe una serie de símbolos, por ejemplo <> o {}, y pulsa Enter: se repite hasta cubrir el anillo.",
+      "Solo se aceptan símbolos como ! # $ % & * + - / < > = ? @ [ ] { } ~ y espacios: nada de letras, números ni caracteres de otros idiomas.",
+      "La guía de ejes (X rojo, Y verde, Z azul, como la de Blender) fija desde dónde empieza a girar la mandala: arrástrala con el ratón para inclinarla.",
+      "Haz clic en (X), (Y) o (Z) para ver la mandala de frente a ese eje; (Z) la deja de frente. Con la guía seleccionada también puedes usar las flechas del teclado.",
+      "Con * la guía mueve la mandala entera; con 1, 2 o 3 inclina solo ese anillo, sumado a la orientación general.",
+      "El botón ↺ devuelve la mandala original (símbolos y orientación). Tu diseño se guarda en este navegador."
+    ],
+    "gizmo": "Orientación de la mandala: arrastra para girarla, clic en X, Y o Z para verla de frente a ese eje, o usa las flechas del teclado."
+  }
+}

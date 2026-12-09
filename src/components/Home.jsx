@@ -1,0 +1,56 @@
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { motion } from 'motion/react';
+import { SocialLinks } from './icons.jsx';
+import MandalaTerminal from './MandalaTerminal.jsx';
+
+function Roles() {
+  const { t } = useTranslation();
+  const roles = t('home.roles', { returnObjects: true });
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => setCurrent((c) => (c + 1) % roles.length), 2500);
+    return () => clearInterval(id);
+  }, [roles.length]);
+
+  return (
+    <h3 id="title" className="roles">
+      {roles.map((role, i) => {
+        const on = i === current;
+        return (
+          <motion.div
+            key={role}
+            className="role-option"
+            animate={{ opacity: on ? 1 : 0.5, scale: on ? 1.05 : 1, x: on ? 5 : 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <span className={`cursor ${on ? 'blink-cursor' : ''}`} style={{ opacity: on ? 1 : 0 }}>&gt;</span>
+            {role}
+          </motion.div>
+        );
+      })}
+    </h3>
+  );
+}
+
+export default function Home({ patterns, onPatternsChange, orientation, onOrientationChange }) {
+  const { t } = useTranslation();
+
+  return (
+    <section className="container container-home">
+      <div className="home-grid">
+        <div className="container-social-media"><SocialLinks /></div>
+        <div className="container-intro">
+          <h1>John Harley <br /> Llanes Escobar</h1>
+          <Roles />
+          <hr />
+          <p>{t('home.intro')}</p>
+        </div>
+        <div className="scroll-home">{t('home.scroll')}</div>
+      </div>
+      <MandalaTerminal patterns={patterns} onChange={onPatternsChange}
+        orientation={orientation} onOrientationChange={onOrientationChange} />
+    </section>
+  );
+}

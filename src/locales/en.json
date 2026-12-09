@@ -1,0 +1,153 @@
+{
+  "nav": {
+    "up": "up",
+    "about": "About me",
+    "briefcase": "Briefcase",
+    "minigame": "Minigame",
+    "contact": "Contact",
+    "language": "Language",
+    "menu": "Menu",
+    "themeLight": "Switch to light theme",
+    "themeDark": "Switch to dark theme"
+  },
+  "home": {
+    "intro": "Hi, nice to meet you :D, welcome to my Portfolio I hope you can get to know me better and see my projects.",
+    "roles": [
+      "Full Stack Developer",
+      "Frontend Web Developer",
+      "Software Engineer"
+    ],
+    "scroll": "Scroll >>>"
+  },
+  "about": {
+    "text": "I am a Computer Engineer and Full Stack Developer with a solid self-taught foundation and experience in both in-person and remote work environments. Specialized in React/Next and Vue/Laravel ecosystems. My profile combines technical development with UI design skills (Figma) and teaching experience in languages like C/C++, Java, and JavaScript. I focus on writing clean and scalable code, and solving complex problems efficiently.",
+    "cv": "Download CV",
+    "photoAlt": "Photo of John Llanes",
+    "cvView": "View CV",
+    "cvLang": {
+      "es": "Spanish",
+      "en": "English"
+    },
+    "cvLoading": "Loading CV…"
+  },
+  "briefcase": {
+    "description": "Description",
+    "repository": "Repository",
+    "page": "Page",
+    "filters": {
+      "Frontend": "Frontend",
+      "Backend": "Backend",
+      "Full-stack": "Full-stack",
+      "Desktop": "Desktop",
+      "Mobile": "Mobile",
+      "All-items": "All items"
+    },
+    "open": "View project",
+    "app": "App",
+    "loading": "Loading README…",
+    "readmeError": "Could not load the README.",
+    "newTab": "Open in new tab",
+    "close": "Close"
+  },
+  "projects": {
+    "jhFastYT": {
+      "title": "JhFastYT",
+      "desc": "Python desktop app to download YouTube video and audio with yt-dlp: pending queue, history and preview. Windows installer."
+    },
+    "taskManager": {
+      "title": "Time Manager",
+      "desc": "Android app (Expo + TypeScript) to manage tasks, events, money and screen time, offline and with encrypted data."
+    },
+    "mateApp": {
+      "title": "MateApp",
+      "desc": "Educational app to learn equations with a balance scale: visual, step-by-step and narrated story modes, with lives and streaks."
+    },
+    "skillTesis": {
+      "title": "UNET Thesis Skill",
+      "desc": "Agent Skill (SKILL.md) with the UNET thesis guidelines, portable to Claude Code, Codex, Gemini CLI and Cursor."
+    },
+    "semireys": {
+      "title": "Semireys",
+      "desc": "Full-stack application with an Angular frontend and a Laravel API."
+    },
+    "mrDo": {
+      "title": "Mr. Do! Raylib WebAssembly",
+      "desc": "Mr. Do!-style arcade game written in C with Raylib and compiled to WebAssembly to play in the browser."
+    },
+    "storeManager": {
+      "title": "Store Manager FakeStoreAPI",
+      "desc": "E-commerce store manager using React, TypeScript, and FakeStoreAPI."
+    },
+    "personalPage": {
+      "title": "Technical Test Personal Page",
+      "desc": "Personal page project developed as a technical test using TypeScript."
+    },
+    "todoLaravelVue": {
+      "title": "ToDo Laravel Vue (Technical Test)",
+      "desc": "Technical test presentation using PHP Laravel and Vue.js."
+    },
+    "census": {
+      "title": "Census Project Laravel",
+      "desc": "Disease census project developed using the Laravel framework."
+    },
+    "postgresJava": {
+      "title": "PostgreSQL Java Workshop",
+      "desc": "Program that manages a PostgreSQL database with a Java interface."
+    },
+    "crudAndroid": {
+      "title": "CRUD Fragment Android",
+      "desc": "Android application implementing CRUD operations with Fragments in Kotlin."
+    },
+    "sanCristobal": {
+      "title": "San Cristobal Route System",
+      "desc": "San Cristóbal route management system with HTML, CSS, JS, PHP and SQL."
+    },
+    "sokoban": {
+      "title": "Sokoban in C",
+      "desc": "Sokoban in C using structures, steps by references and files."
+    }
+  },
+  "minigame": {
+    "mrDoTab": "Mr. Do (WASM)",
+    "jsTab": "JS Minigame",
+    "mrDoDesc": "Remake of the classic arcade game Mr. Do! developed in C with Raylib and compiled to WebAssembly.",
+    "play": "Play game",
+    "repository": "Repository",
+    "close": "Close game",
+    "reset": "Reset game",
+    "turn": "Player {{player}}'s turn",
+    "won": "Player {{player}} wins!",
+    "draw": "Draw!"
+  },
+  "contact": {
+    "name": "name",
+    "email": "email",
+    "opinion": "what did you think of the page?",
+    "send": "send",
+    "chatHello": "Hi! 👋 Message me here and let's talk.",
+    "openChat": "Open chat",
+    "intro": "Fill in the fields and send your message."
+  },
+  "terminal": {
+    "ring": "ring",
+    "all": "all",
+    "placeholder": "Characters for the mandala",
+    "invalid": "Symbols only: no letters, numbers or other languages.",
+    "empty": "Type at least one symbol.",
+    "resetDone": "Mandala restored.",
+    "reset": "Restore mandala",
+    "help": "Help",
+    "helpTitle": "How does it work?",
+    "close": "Close",
+    "helpSteps": [
+      "Pick the ring in \"$ ring\": 1 (inner), 2, 3 (outer) or * for all. That choice applies both to the symbols and to the axis guide.",
+      "Type a series of symbols, for example <> or {}, and press Enter: it repeats until it covers the ring.",
+      "Only symbols like ! # $ % & * + - / < > = ? @ [ ] { } ~ and spaces are accepted: no letters, numbers or characters from other languages.",
+      "The axis guide (X red, Y green, Z blue, like Blender's) sets where the mandala starts spinning from: drag it with the mouse to tilt it.",
+      "Click (X), (Y) or (Z) to view the mandala facing that axis; (Z) faces it front. With the guide selected you can also use the arrow keys.",
+      "With * the guide moves the whole mandala; with 1, 2 or 3 it tilts only that ring, on top of the overall orientation.",
+      "The ↺ button brings back the original mandala (symbols and orientation). Your design is saved in this browser."
+    ],
+    "gizmo": "Mandala orientation: drag to rotate it, click X, Y or Z to face that axis, or use the arrow keys."
+  }
+}

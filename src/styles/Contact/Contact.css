@@ -1,0 +1,191 @@
+.container-contact{
+    position: relative;
+    background-color: var(--color-background-cero);
+    z-index: 2;
+    padding: 40px 0;
+}
+.container-contact__form{
+    max-width: 960px;
+    width: 92%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) 1fr;
+    align-items: center;
+    gap: 32px;
+    text-align: left;
+}
+.container-contacto__tel{
+    display: grid;
+    gap: 20px;
+}
+
+/* --- Tarjetas de chat (Telegram / WhatsApp) --- */
+.chat-card{
+    --brand: #229ed9;
+    position: relative;
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    color: var(--color-background-three);
+    text-decoration: none;
+    border: 1px solid color-mix(in srgb, var(--brand) 45%, var(--color-background-two));
+    border-radius: 16px;
+    background:
+        radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 60%),
+        var(--color-background-one);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.chat-card--whatsapp{ --brand: #25d366; }
+.chat-card:hover,
+.chat-card:focus-visible{
+    transform: translateY(-4px);
+    border-color: var(--brand);
+    box-shadow: 0 14px 30px color-mix(in srgb, var(--brand) 25%, rgba(0,0,0,0.35));
+}
+.chat-card:focus-visible{ outline: 2px solid var(--brand); outline-offset: 3px; }
+.chat-card__head{ display: flex; align-items: center; gap: 12px; }
+.chat-card__avatar{ position: relative; flex: none; width: 52px; height: 52px; }
+.chat-card__avatar img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--brand);
+}
+.chat-card__badge{
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--brand);
+    border: 2px solid var(--color-background-one);
+}
+.chat-card__badge svg{ width: 13px; height: 13px; fill: #fff; }
+.chat-card__who{ display: grid; min-width: 0; }
+.chat-card__who strong{ font-size: 1rem; }
+.chat-card__who span{ font-size: 0.8rem; color: var(--color-background-four); }
+.chat-card__status{
+    margin-left: auto;
+    align-self: flex-start;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #0f1014;
+    background: var(--brand);
+}
+.chat-card__bubble{
+    justify-self: start;
+    max-width: 92%;
+    padding: 8px 12px;
+    border-radius: 12px 12px 12px 4px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    background: var(--color-background-five);
+}
+.chat-card__cta{
+    justify-self: end;
+    font-size: 0.8rem;
+    font-weight: 700;
+    /* Mezclado con el color de texto: se oscurece en tema claro y se aclara en oscuro (contraste). */
+    color: color-mix(in srgb, var(--brand) 60%, var(--color-background-three));
+}
+.chat-card__cta span{ display: inline-block; transition: transform 0.25s ease; }
+.chat-card:hover .chat-card__cta span{ transform: translateX(4px); }
+
+/* --- Formulario con aspecto de terminal --- */
+.contact-terminal{
+    border: 1px solid var(--color-background-two);
+    border-radius: 12px;
+    background-color: var(--color-background-one);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+    overflow: hidden;
+}
+.contact-terminal__screen{
+    display: grid;
+    gap: 14px;
+    padding: 18px 20px 20px;
+    font-size: 0.9rem;
+}
+.contact-terminal__cmd{ color: var(--term-accent); font-weight: 700; }
+.contact-terminal__comment{ color: var(--color-background-four); margin-top: -8px; }
+.contact-terminal__field{
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    cursor: text;
+}
+.contact-terminal__field--area{ flex-direction: column; gap: 6px; }
+.contact-terminal__prompt{
+    flex: none;
+    font-weight: 700;
+    color: var(--color-background-four);
+    transition: color 0.2s ease;
+}
+.contact-terminal__prompt::before{ content: '> '; color: var(--term-accent); }
+.contact-terminal__field input,
+.contact-terminal__field textarea{
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 4px 0;
+    border: none;
+    border-bottom: 1px dashed var(--color-background-two);
+    background: transparent;
+    color: var(--color-background-three);
+    font: inherit;
+    caret-color: var(--term-accent);
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.2s ease;
+}
+.contact-terminal__field textarea{
+    min-height: 5.5em;
+    padding: 8px 10px;
+    border: 1px dashed var(--color-background-two);
+    border-radius: 6px;
+}
+/* Campo vacío y sin foco: un cursor de bloque parpadea, "esperando datos" */
+.contact-terminal__field:not(:focus-within):has(:placeholder-shown) .contact-terminal__prompt::after{
+    content: ' █';
+    color: var(--term-accent);
+    animation: blink-prompt 1s steps(2) infinite;
+}
+.contact-terminal__field:focus-within .contact-terminal__prompt{ color: var(--color-background-three); }
+.contact-terminal__field input:focus,
+.contact-terminal__field textarea:focus{ border-color: var(--term-accent); }
+/* Error de validación tras interactuar: el prompt pasa a rojo */
+.contact-terminal__field:has(:user-invalid) .contact-terminal__prompt,
+.contact-terminal__field:has(:user-invalid) .contact-terminal__prompt::before{ color: #ff6b6b; }
+.contact-terminal__field:has(:user-invalid) input{ border-bottom-color: #ff6b6b; }
+
+.contact-terminal__send{
+    justify-self: start;
+    padding: 8px 16px;
+    border: 1px solid var(--term-accent);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--term-accent);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.contact-terminal__send:hover,
+.contact-terminal__send:focus-visible{ background-color: var(--term-accent); color: #0f1014; }
+
+@media (max-width: 768px){
+    .container-contact__form{ grid-template-columns: 1fr; gap: 24px; }
+    .container-contacto__tel{ grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .contact-terminal__field{ flex-direction: column; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce){
+    .chat-card, .chat-card__cta span{ transition: none; }
+    .contact-terminal__field .contact-terminal__prompt::after{ animation: none; }
+}

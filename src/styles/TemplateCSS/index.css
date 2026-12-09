@@ -1,0 +1,147 @@
+:root{
+    --color-background-cero:#0f1014;
+    --color-background-one:#1b1d25;
+    --color-background-two:#444856;
+    --color-background-three:#dfe3ff;
+    --color-background-four:#929ab1;
+    --color-background-five:#2c303a;
+/*
+ let colorVar=[["#130B28","#58585847","#51515136","#DCDBD9","#33333339","#000000"],
+    --color-background-cero:rgb(216, 214, 220); 
+    --color-background-one:rgb(0, 0, 0);
+    --color-background-two:rgb(255, 255, 255);
+    --color-background-three:rgb(0, 39, 147);
+    --color-background-four:rgb(236, 236, 246);
+    --color-background-five:rgb(116, 116, 116);
+    */
+}
+*,
+*::after,
+*::before{
+    margin: 0px;
+    padding: 0px;
+    box-sizing:inherit;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-background-four) var(--color-background-three);
+}
+  
+  /* Works on Chrome, Edge, and Safari */
+  *::-webkit-scrollbar {
+    width: 12px;
+  }
+  
+  *::-webkit-scrollbar-track {
+    background: var(--color-background-cero);
+  }
+  
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--color-background-three);
+    border-radius: 20px;
+  }
+html{
+background-color: var(--color-background-three);
+scroll-behavior: smooth;
+overflow-y: scroll;
+transition: all 0.5s;
+box-sizing: border-box;
+}
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+body{
+    width: 100%;
+    background-color: var(--color-background-cero);
+    color:var(--color-background-three);
+}
+body, input, button, textarea, select, a {
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.container{
+   padding-top: 4rem;
+   padding-bottom: 3rem;
+   width: 100%;
+   max-width: 1200px;
+   height: auto;
+   min-height: auto;
+   margin-left: auto;
+   margin-right: auto;
+   text-align: center;
+   border-bottom: var(--color-background-one) solid 1px;
+   box-sizing: border-box;
+}
+
+@media screen and (min-width: 992px) {
+   .container:not(.container-home) {
+       min-height: 550px;
+       max-height: 750px;
+       display: flex;
+       flex-direction: column;
+       justify-content: center;
+       align-items: center;
+   }
+}
+
+.InConstruction{
+ width: 100%;
+ height: 100%;
+ display: grid;
+ place-items: center;
+}
+.InContruction__icom{
+    display: grid;
+}
+.InContruction__table{
+    width: 200px;
+}
+.InContruction__tableBarOne,
+.InContruction__tableBarTwo,
+.InContruction__tableBarThree{
+    width: 200px;
+    height: 10px;
+    margin-top: 0px;
+    border: 1px solid var(--color-background-three);
+}
+
+.InContruction__tableBarTwo{
+    border: none;
+    border-left: 1px solid var(--color-background-three);
+    border-right: 1px solid var(--color-background-three);
+}
+.InContruction__triangle{
+    height: 100%;
+    display: grid;
+    place-items: center;
+    width: 100%;
+}
+
+@media  screen and (min-width: 0px) and (max-width:600px ){
+    .container{
+        padding-top: 60px;
+    }
+    .container:nth-child(1){
+        padding-top: 0px;
+    }
+}
+
+@media  screen and (min-width: 600px){
+    .container-home{
+        padding-top: 0px;
+    }
+    
+}
+/* Terminales simuladas: siempre oscuras, también con el tema claro (no existen terminales
+   blancas). Se fijan los valores del tema oscuro, los mismos de App.jsx. */
+.terminal-palette,
+.mandala-terminal,
+.mandala-help{
+    --color-background-cero: #0f1014;
+    --color-background-one: #1b1d25;
+    --color-background-two: #444856;
+    --color-background-three: #dfe3ff;
+    --color-background-four: #929ab1;
+    --color-background-five: #2c303a;
+    --term-accent: #3ddc84;   /* verde de prompt, cursor y elemento activo */
+    color: var(--color-background-three);
+    color-scheme: dark;
+}

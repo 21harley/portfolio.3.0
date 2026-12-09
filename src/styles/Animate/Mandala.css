@@ -1,0 +1,121 @@
+
+.container1,
+.containerTitleA{
+    width: 1px;
+    height: 1px;
+}
+.container1{
+    position: relative;
+    display: grid;
+    place-items: center;
+    left: calc(60% - 300px);
+    top: 50vh;
+}
+.containerTitleA{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0px;
+    height: 0px;
+    display: grid;
+    place-items: center;
+    z-index: 0;
+}
+.colorItem{
+    display: block;
+}
+.containerTitleB{
+    right: 135px;
+}
+.form-title{
+    display: flex;
+    justify-items: center;
+    align-items: center;
+}
+#form{
+    background-color: rgb(12, 34, 143);
+    padding: 2rem;
+    color:white;
+    width: 280px;
+}
+.inputsCharacter{
+    width: 280px;
+    margin-bottom: 10px;
+}
+
+.positionButton{
+    display: flex;
+    justify-content: space-between;
+}
+.character,
+.radio{
+    margin:5px 0px 5px 0;
+    width: 80%;
+    border: none;
+    height: 20px;
+    border-radius: 5px;
+}
+.radio{
+    width: 20%;
+}
+.plusInputButton,
+.subtmitButton,
+.resetInputButton,
+.clearInputButton{
+    color:white;
+    background:none;
+    height: 30px;
+    width: 80px;
+    border: none;
+    border: 1px solid white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.resetInputButton{
+    display: none;
+}
+.resetInputButton.active{
+    display: block;
+}
+.giro{
+    animation-name: giro;
+    animation-duration: 200s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+
+@keyframes giro{
+    0%{
+
+    }
+    50%{
+        transform: rotateZ(180deg); 
+        /*transform:rotate3D(180,20,90,190deg);*/
+    }
+    100%{
+        transform: rotateZ(360deg); 
+    }
+}
+
+.colorItem{
+  margin: 0;
+  color: var(--color-background-three);
+  opacity: 0.6; 
+  position: absolute;
+  cursor: default;   
+}
+
+.colorItem:hover{
+  opacity: 1;
+}
+
+.active-mand{
+    opacity: 1;
+}
+
+@media  screen and (min-width: 0px) and (max-width:660px ){
+    .containerTitleA{
+        opacity: 0.3;
+        z-index: 0;
+    }
+}

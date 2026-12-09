@@ -1,0 +1,220 @@
+/*Menu destopk and mobil*/
+.header{
+    position: sticky;
+    z-index: 997;
+    top: 0;
+    width: 100%;
+}
+.nav{
+    width: 100%;
+    height: 60px;
+    background-color: color-mix(in srgb, var(--color-background-five) 80%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+.nav-ul,
+.nav-ul-movil{
+    list-style: none;
+    padding: 0px;
+}
+.nav-ul{
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    justify-content:space-around;
+    align-items: center;
+}
+.nav-ul__button .button-menu{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--color-background-three) 5%, transparent);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+.nav-ul__button .button-menu:hover{
+    background: color-mix(in srgb, var(--color-background-three) 15%, transparent);
+    transform: scale(1.05);
+}
+.nav-ul__button .button-menu{
+    color: var(--color-background-three);
+}
+.nav-ul__button .button-menu svg{
+    width: 24px;
+    height: 24px;
+}
+.nav-ul__button .button-menu svg path[stroke] {
+    stroke: currentColor;
+}
+
+.menu-movil{
+    display: none;
+    position: sticky;
+    z-index: 997;
+    top: 50px;
+}
+.nav-ul-movil{
+    position: absolute;
+    background-color: var(--color-background-five);
+    display: grid;
+    place-items: center;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.3s ease, visibility 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+    width: 20%;
+    margin: 0px;
+    margin-left: 80%;
+    height: calc(40vh - 50px);
+    border-bottom: 1px solid var(--color-background-three);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    border-bottom-left-radius: 8px;
+}
+
+.active{
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.nav-ul__a{
+    text-decoration: none;
+    color: var(--color-background-three);
+    font-weight: 700;
+    position: relative;
+    transition: color 0.3s ease;
+}
+.nav-ul__a::after{
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--color-background-three);
+    transition: width 0.3s ease;
+}
+.nav-ul__a:hover::after{
+    width: 100%;
+}
+
+.nav-ul__color{
+    display: grid;
+    place-items: center;
+}
+.theme-toggle{
+    position: relative;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: var(--color-background-three);
+    background: color-mix(in srgb, var(--color-background-three) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-background-three) 20%, transparent);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.15s ease;
+}
+.theme-toggle:hover{
+    background: color-mix(in srgb, var(--color-background-three) 20%, transparent);
+}
+.theme-toggle:active{
+    transform: scale(0.92);
+}
+.theme-toggle:focus-visible{
+    outline: 2px solid var(--color-background-three);
+    outline-offset: 2px;
+}
+.theme-toggle > span{
+    position: absolute;
+}
+.theme-toggle svg{
+    width: 20px;
+    height: 20px;
+}
+.select_langaje{
+    box-sizing: border-box;
+    width: 110px;
+    height: 38px;
+    background: color-mix(in srgb, var(--color-background-three) 10%, transparent);
+    color: var(--color-background-three);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 0 10px;
+    outline: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.select_langaje:hover {
+    background: color-mix(in srgb, var(--color-background-three) 20%, transparent);
+}
+.select_langaje option {
+    background-color: var(--color-background-one);
+    color: var(--color-background-three);
+}
+@media  screen and (min-width: 0px) and (max-width:860px ){
+    .nav-ul{
+        justify-content:space-between;
+    }
+    .nav-ul .button-movil-menu{
+        display: block;
+    }
+    .desktop-color-toggle {
+        display: none !important;
+    }
+    .nav-ul .nav-ul__li{
+        display: none;
+    }
+    .nav-ul .nav-ul__Logo,
+    .nav-ul .button-movil-menu{
+       margin: 0rem 1rem 0rem 1rem;
+    }
+    .menu-movil{
+        display: block;
+    }
+    .nav-ul  .nav-ul__select{
+        display: none;
+    }
+    .nav-ul__button{
+        margin-right: 10%;
+    }
+    .nav-ul-movil{
+        width: 100%;
+        margin: 0px;
+        right: 0px;
+        height: calc(100vh - 50px);
+    }
+}
+
+@media  screen and (min-width: 861px){
+    /* Columnas iguales: cada enlace queda en una posición fija aunque el texto
+       cambie de largo al cambiar de idioma (flex + space-evenly lo desplazaba). */
+    .nav-ul{
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) auto auto;
+        justify-items: center;
+        align-items: center;
+        column-gap: 1rem;
+        padding: 0 1.5rem;
+    }
+    .nav-ul__a{
+        white-space: nowrap;
+    }
+    .nav-ul__button {
+        display: none !important;
+    }
+    .menu-movil{
+        display: none !important;
+    }
+}
+

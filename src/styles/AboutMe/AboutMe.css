@@ -1,0 +1,165 @@
+.link-cv-download{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px var(--color-background-three) solid;
+    color: var(--color-background-three);
+    text-decoration: none;
+    width: 80%;
+    max-width: 300px;
+    margin: 2rem auto;
+    padding: 15px 20px;
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    font-weight: 600;
+    box-sizing: border-box;
+    text-align: center;
+}
+.link-cv-download:hover{
+    background-color: var(--color-background-three);
+    color: var(--color-background-cero);
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.container-about-me{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-background-cero);
+    z-index: 2;
+    padding-bottom: 2rem;
+}
+.container-img-about-me{
+    display: grid;
+    place-items: center;
+    height: 300px;
+}
+.img-about-me{
+  position: relative;
+  width: 230px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-top: 20px;
+  border-radius: 50%;
+  transition: transform 0.5s ease;
+}
+.img-about-me:hover {
+  transform: scale(1.05) rotate(2deg);
+}
+.container-about-me__p{
+   width: 100%;
+   max-width: 600px;
+   padding: 0 1.5rem;
+   box-sizing: border-box;
+   margin: 10px auto 20px auto;
+   font-size: 1.2rem;
+   line-height: 1.5;
+}
+@media  screen and (min-width: 0px) and (max-width:660px ){
+    .container-img-about-me{
+        height: auto;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        width: 100%;
+        display: grid;
+        place-items: center;
+    }
+    .img-about-me {
+        width: 150px;
+        margin-top: 0;
+    }
+    .container-about-me__p{
+        font-size: 1rem;
+        padding: 0 1rem;
+    }
+
+}
+
+@media  screen and (min-width: 0px) and (max-width:600px ){
+
+}
+
+@media  screen and (min-width: 600px){
+    .link-cv-download{
+        margin-top: 2rem;
+    }
+    .container-about-me__p{
+      max-width: 600px;
+    }
+}
+/* Ver CV + Descargar CV, lado a lado */
+.cv-actions{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: 80%;
+    max-width: 620px;
+    margin: 2rem auto;
+}
+.cv-actions .link-cv-download{
+    flex: 1 1 220px;
+    width: auto;
+    margin: 0;
+    gap: 8px;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+/* El reset de fondo de arriba pisa al :hover original; se repite aquí con la misma especificidad */
+.cv-actions .link-cv-download:hover,
+.cv-actions .link-cv-download:focus-visible{
+    background-color: var(--color-background-three);
+    color: var(--color-background-cero);
+}
+
+/* Carga del CV: negro + spinner, y el PDF aparece con un fundido */
+.game-modal-body.project-modal__body.cv-frame{ position: relative; overflow: hidden; }
+/* El que entra se pone encima y se desliza desde la derecha; el que sale se queda quieto
+   debajo y solo se manda fuera (sin animación) cuando el otro ya lo cubrió. */
+.cv-frame .cv-slide{
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    transform: translateX(100%);
+    transition: transform 0s linear 0.5s;
+}
+.cv-frame .cv-slide.is-active{
+    z-index: 2;
+    transform: none;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: -12px 0 30px rgba(0,0,0,0.5);
+}
+@media (prefers-reduced-motion: reduce){
+    .cv-frame .cv-slide, .cv-frame .cv-slide.is-active{ transition: none; }
+}
+.cv-loader{
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 16px;
+    background-color: #000;
+    color: #dfe3ff;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+}
+.cv-loader.is-visible{ opacity: 1; pointer-events: auto; transition-duration: 0.15s; }
+.cv-loader__spinner{
+    width: 42px;
+    height: 42px;
+    border: 3px solid rgba(223, 227, 255, 0.2);
+    border-top-color: #dfe3ff;
+    border-radius: 50%;
+    animation: cv-spin 0.9s linear infinite;
+}
+@keyframes cv-spin{ to{ transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce){
+    .cv-loader__spinner{ animation: none; }
+}
