@@ -111,8 +111,11 @@ export default function Minigame() {
         <button className={`minigame-btn ${tab === 'js' ? 'active-minigame-btn' : ''}`} onClick={() => setTab('js')}>{t('minigame.jsTab')}</button>
       </div>}
 
+      {/* Ambas opciones apiladas en la misma celda: la altura es la de la más alta y
+          cambiar de pestaña no mueve la página. La oculta queda inerte. */}
       <div className="minigame-container">
-        {tab === 'mrdo' ? (
+        {desktop && (
+          <div className={`minigame-panel ${tab === 'mrdo' ? 'is-shown' : ''}`} inert={tab !== 'mrdo'}>
           <div className="mr-do-card">
             <h3 className="mr-do-card-title"><i className="fa-solid fa-gamepad" /> Mr. Do! (Raylib WASM)</h3>
             <div className="mr-do-badge-container">
@@ -130,9 +133,11 @@ export default function Minigame() {
               </a>
             </div>
           </div>
-        ) : (
-          <TicTacToe />
+          </div>
         )}
+        <div className={`minigame-panel ${tab === 'js' ? 'is-shown' : ''}`} inert={tab !== 'js'}>
+          <TicTacToe />
+        </div>
       </div>
 
       {playing && <GameModal onClose={closeGame} />}

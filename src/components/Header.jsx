@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'motion/react';
 import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from './icons.jsx';
@@ -55,6 +55,11 @@ export default function Header({ dark, onToggleTheme }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
+  // Con el menú abierto la página de fondo no debe desplazarse.
+  useEffect(() => {
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  }, [open]);
+
   return (
     <>
       <header className="header">
@@ -64,7 +69,7 @@ export default function Header({ dark, onToggleTheme }) {
               <li key={href} className={cls}><a className="nav-ul__a" href={href}>{t(key)}</a></li>
             ))}
             <li className="nav-ul__select"><LangSelect /></li>
-            <li className="nav-ul__color desktop-color-toggle"><ThemeToggle dark={dark} onToggle={onToggleTheme} /></li>
+            <li className="nav-ul__color"><ThemeToggle dark={dark} onToggle={onToggleTheme} /></li>
             <li className="nav-ul__button">
               <button className="button-menu" onClick={() => setOpen(!open)} aria-label={t('nav.menu')} aria-expanded={open}>
                 {open ? <CloseIcon /> : <MenuIcon />}
@@ -73,12 +78,13 @@ export default function Header({ dark, onToggleTheme }) {
           </ul>
         </nav>
       </header>
-      <div className="menu-movil">
-        <ul className={`nav-ul-movil ${open ? 'active' : ''}`}>
-          <li className="nav-ul__select"><LangSelect onChange={close} /></li>
-          <li className="nav-ul__color"><ThemeToggle dark={dark} onToggle={onToggleTheme} /></li>
-          {LINKS.map(([href, key, cls]) => (
-            <li key={href} className={cls}><a className="nav-ul__a" href={href} onClick={close}>{t(key)}</a></li>
+      {/* Panel a pantalla completa con los enlaces; idioma y tema quedan siempre visibles en la cabecera. */}
+      <div className={`menu-movil ${open ? 'is-open' : ''}`} inert={!open}>
+        <ul className="nav-ul-movil">
+          {LINKS.slice(1).map(([href, key], i) => (
+            <li key={href} style={{ '--i': i }}>
+              <a className="nav-movil__a" href={href} onClick={close}>{t(key)}</a>
+            </li>
           ))}
         </ul>
       </div>

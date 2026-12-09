@@ -11,7 +11,7 @@
     "themeDark": "Switch to dark theme"
   },
   "home": {
-    "intro": "Hi, nice to meet you :D, welcome to my Portfolio I hope you can get to know me better and see my projects.",
+    "intro": "Hi! Welcome to my portfolio. Here you can get to know me a little better and explore the projects I've worked on.",
     "roles": [
       "Full Stack Developer",
       "Frontend Web Developer",
@@ -20,7 +20,7 @@
     "scroll": "Scroll >>>"
   },
   "about": {
-    "text": "I am a Computer Engineer and Full Stack Developer with a solid self-taught foundation and experience in both in-person and remote work environments. Specialized in React/Next and Vue/Laravel ecosystems. My profile combines technical development with UI design skills (Figma) and teaching experience in languages like C/C++, Java, and JavaScript. I focus on writing clean and scalable code, and solving complex problems efficiently.",
+    "text": "I'm a Computer Engineer working as a Full Stack Developer. Much of what I know I learned on my own, and I have worked with both in-person and remote teams. I build mainly with React/Next and Vue/Laravel, and I design interfaces in Figma. I have also taught programming in C/C++, Java, and JavaScript. I care about building software that is easy to maintain and able to grow with each project.",
     "cv": "Download CV",
     "photoAlt": "Photo of John Llanes",
     "cvView": "View CV",
@@ -137,17 +137,28 @@
     "resetDone": "Mandala restored.",
     "reset": "Restore mandala",
     "help": "Help",
-    "helpTitle": "How does it work?",
-    "close": "Close",
-    "helpSteps": [
-      "Pick the ring in \"$ ring\": 1 (inner), 2, 3 (outer) or * for all. That choice applies both to the symbols and to the axis guide.",
-      "Type a series of symbols, for example <> or {}, and press Enter: it repeats until it covers the ring.",
-      "Only symbols like ! # $ % & * + - / < > = ? @ [ ] { } ~ and spaces are accepted: no letters, numbers or characters from other languages.",
-      "The axis guide (X red, Y green, Z blue, like Blender's) sets where the mandala starts spinning from: drag it with the mouse to tilt it.",
-      "Click (X), (Y) or (Z) to view the mandala facing that axis; (Z) faces it front. With the guide selected you can also use the arrow keys.",
-      "With * the guide moves the whole mandala; with 1, 2 or 3 it tilts only that ring, on top of the overall orientation.",
-      "The ↺ button brings back the original mandala (symbols and orientation). Your design is saved in this browser."
-    ],
-    "gizmo": "Mandala orientation: drag to rotate it, click X, Y or Z to face that axis, or use the arrow keys."
+    "gizmo": "Mandala orientation: drag to rotate it, click X, Y or Z to face that axis, or use the arrow keys.",
+    "parts": {
+      "reset": {
+        "title": "Restore",
+        "text": "Brings back the original mandala: symbols and orientation. Your changes are saved in this browser."
+      },
+      "gizmo": {
+        "title": "Axis guide",
+        "text": "Drag it to tilt the mandala. Click (X), (Y) or (Z) to face that axis, or use the arrow keys. With * it moves the whole mandala; with 1, 2 or 3, only that ring."
+      },
+      "rings": {
+        "title": "Ring",
+        "text": "Choose which ring the symbols and the axis guide apply to: 1 (inner), 2, 3 (outer) or * for all. The chosen ring lights up in green."
+      },
+      "log": {
+        "title": "Log",
+        "text": "Shows the result of each command and any error messages."
+      },
+      "prompt": {
+        "title": "Symbols",
+        "text": "Type symbols like <> or {} and press Enter: they repeat until they cover the ring. Only symbols (! # $ % & * + - / < > = ? @ [ ] { } ~) and spaces are accepted."
+      }
+    }
   }
 }

@@ -212,7 +212,6 @@
     border-radius: 10px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.35);
     backdrop-filter: blur(6px);
-    overflow: hidden;
 }
 .mandala-terminal__bar{
     display: flex;
@@ -221,6 +220,7 @@
     padding: 6px 10px;
     background-color: var(--color-background-five);
     border-bottom: 1px solid var(--color-background-two);
+    border-radius: 10px 10px 0 0; /* la terminal ya no recorta: deja salir la guía */
 }
 .mandala-terminal__dots{ display: flex; gap: 5px; }
 .mandala-terminal__dots i{ width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; }
@@ -247,7 +247,14 @@
     background-color: var(--term-accent);
     color: var(--color-background-cero);
 }
-.mandala-terminal__screen{ padding: 10px; display: grid; gap: 8px; }
+/* Anillo concreto (1, 2, 3): verde Matrix, el mismo con el que se ilumina en la mandala. */
+.mandala-terminal__rings button.is-ring.is-active{
+    border-color: var(--matrix);
+    background-color: var(--matrix);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--matrix) 55%, transparent);
+}
+.mandala-terminal__gizmo{ justify-self: center; line-height: 0; border-radius: 50%; }
+.mandala-terminal__screen{ padding: 12px; display: grid; gap: 12px; }
 .mandala-terminal__rings{ display: flex; align-items: center; gap: 6px; color: var(--color-background-four); }
 .mandala-terminal__rings > span{ color: var(--term-accent); font-weight: 700; }
 .mandala-terminal__log{ min-height: 2.6em; display: grid; align-content: end; gap: 2px; }
@@ -271,30 +278,89 @@
 .mandala-terminal__prompt input:focus{ border-bottom-color: var(--term-accent); }
 @keyframes blink-prompt{ 50%{ opacity: 0.3; } }
 
-/* Ayuda: <dialog> nativo (Esc y foco incluidos) */
-.mandala-help{
-    margin: auto;
-    width: min(780px, 92vw);
-    max-height: 90vh;
+/* Guía encendida: capa oscura sobre toda la página; solo la terminal queda encima. */
+html.mandala-tour-open main{ z-index: 999; } /* por encima de la cabecera (997) */
+.mandala-tour__scrim{
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    background: rgba(5, 6, 9, 0.72);
+    cursor: pointer;
+}
+.mandala-terminal.is-touring{ z-index: 5; }
+
+/* Guía (botón ?): un marco por parte en una capa encima (se superponen sin cortarse),
+   un círculo ? en su esquina y la explicación al lado. */
+.mandala-tour__frame{
+    position: absolute;
+    z-index: 2;
+    overflow: visible;
+    pointer-events: none;
+}
+.mandala-tour__edge{
+    fill: none;
+    stroke: color-mix(in srgb, var(--tour) 45%, transparent);
+    stroke-width: 1;
+    transition: stroke 0.3s ease;
+}
+.mandala-tour__frame.is-on .mandala-tour__edge{ stroke: var(--tour); }
+/* Punto de luz que recorre el marco de la parte abierta (pathLength=100 en el rect). */
+.mandala-tour__spark{
+    fill: none;
+    stroke: #fff3c4;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 5 95;
+    filter: drop-shadow(0 0 2px #ffe08a) drop-shadow(0 0 6px var(--tour));
+    animation: tour-spark 2.6s linear infinite;
+}
+@keyframes tour-spark{ to{ stroke-dashoffset: -100; } }
+@media (prefers-reduced-motion: reduce){
+    .mandala-tour__spark{ animation: none; }
+}
+.mandala-terminal__bar button.is-help-on{
+    border-color: var(--tour);
+    background-color: var(--tour);
+    color: var(--color-background-cero);
+}
+.mandala-tour__badge{
+    position: absolute;
+    z-index: 3;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px; /* centrado en la esquina de la parte */
     padding: 0;
-    color: var(--color-background-three);
-    background-color: var(--color-background-one);
-    border: 1px solid var(--color-background-two);
-    border-radius: 12px;
-    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
-    text-align: left;
-}
-.mandala-help[open]{ animation: modalScaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
-.mandala-help::backdrop{ background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); }
-.mandala-help__body{ padding: 20px 28px 22px; display: grid; gap: 14px; line-height: 1.5; font-size: 0.9rem; }
-.mandala-help__body ol{ padding-left: 1.2em; display: grid; gap: 6px; }
-.mandala-help__example{
-    padding: 8px 10px;
-    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--tour);
+    border-radius: 50%;
     background-color: var(--color-background-cero);
-    color: var(--color-background-four);
+    color: var(--tour);
+    font: 700 11px 'Courier New', Courier, monospace;
+    box-shadow: 0 0 10px color-mix(in srgb, var(--tour) 55%, transparent);
+    cursor: pointer;
 }
-.mandala-help__body .minigame-btn{ justify-self: end; }
+.mandala-tour__badge:hover,
+.mandala-tour__badge[aria-expanded="true"]{
+    background-color: var(--tour);
+    color: var(--color-background-cero);
+}
+.mandala-tour__badge:focus-visible{ outline: 2px solid var(--tour); outline-offset: 2px; }
+/* La terminal está a la derecha del inicio: la explicación sale hacia la izquierda. */
+.mandala-tour__tip{
+    position: absolute;
+    z-index: 3;
+    right: calc(100% + 14px);
+    width: 250px;
+    padding: 10px 12px;
+    border: 1px solid var(--tour);
+    border-radius: 8px;
+    background-color: var(--color-background-one);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    line-height: 1.45;
+}
+.mandala-tour__tip strong{ display: block; margin-bottom: 4px; color: var(--tour); }
+.mandala-tour__tip p{ color: var(--color-background-three); }
 
 /* Solo en PC (ratón/trackpad): en teléfonos y tablets no hay teclado para usarla */
 @media (prefers-reduced-motion: reduce){

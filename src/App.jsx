@@ -47,6 +47,8 @@ export default function App() {
     localStorage.setItem('mandala', JSON.stringify(next));
     setPatterns(next);
   };
+  // Anillo elegido en la terminal: 'all' o 0..2. El elegido se pinta de verde Matrix.
+  const [ring, setRing] = useState('all');
   const [orientation, setOrientation] = useState(savedOrientation);
   const changeOrientation = (next) => {
     localStorage.setItem('mandala-orientation', JSON.stringify(next));
@@ -76,13 +78,15 @@ export default function App() {
   return (
     <>
       <Suspense fallback={null}>
-        <Mandala3D color={dark ? '#dfe3ff' : '#000000'} peak={dark ? '#ffffff' : '#000000'} vivid={!dark} still={reduced} patterns={patterns} orientation={orientation} />
+        <Mandala3D color={dark ? '#dfe3ff' : '#000000'} peak={dark ? '#ffffff' : '#000000'} vivid={!dark} still={reduced} patterns={patterns} orientation={orientation}
+          focus={ring} focusColor={dark ? '#00ff41' : '#008f11'} />
       </Suspense>
       <Header dark={dark} onToggleTheme={toggleTheme} />
       <main>
         <article>
           <Home patterns={patterns} onPatternsChange={changePatterns}
-            orientation={orientation} onOrientationChange={changeOrientation} />
+            orientation={orientation} onOrientationChange={changeOrientation}
+            ring={ring} onRingChange={setRing} />
           <About />
           <Briefcase />
           <Minigame />

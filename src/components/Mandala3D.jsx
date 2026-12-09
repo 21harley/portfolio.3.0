@@ -301,7 +301,7 @@ function Oriented({ orientation, still, children }) {
 
 // Fondo decorativo: fijo, sin eventos de puntero (no bloquea clics ni scroll) y oculto a
 // lectores de pantalla. El ratón se lee desde window solo para el efecto de partículas.
-export default function Mandala3D({ color, peak, vivid, still, patterns, orientation }) {
+export default function Mandala3D({ color, peak, vivid, still, patterns, orientation, focus = 'all', focusColor }) {
   const mobile = window.innerWidth <= 660;
   // Mismo tamaño en teléfono que en PC: los anillos llenan el espacio de arriba y abajo del inicio.
   const radii = [300, 385, 470];
@@ -348,12 +348,17 @@ export default function Mandala3D({ color, peak, vivid, still, patterns, orienta
     <div ref={box} className="mandala-3d" aria-hidden="true">
       <Canvas camera={{ position: [0, 0, 10], fov: 50 }} dpr={[1, 2]} gl={{ alpha: true }}>
         <Oriented orientation={orientation.all} still={still}>
-          {patterns.map((chars, i) => (
-            <Oriented key={i} orientation={orientation.rings[i]} still={still}>
-              <Ring chars={chars} radiusPx={radii[i]} color={color} peak={peak} vivid={vivid} cfg={RINGS[i]}
-                opacity={mobile ? 0.3 : 0.6} still={still} pointer={pointer} />
-            </Oriented>
-          ))}
+          {patterns.map((chars, i) => {
+            // Anillo elegido en la terminal: verde Matrix y más visible; los demás se atenúan.
+            const on = focus === i;
+            const base = mobile ? 0.3 : 0.6;
+            return (
+              <Oriented key={i} orientation={orientation.rings[i]} still={still}>
+                <Ring chars={chars} radiusPx={radii[i]} color={on ? focusColor : color} peak={peak} vivid={vivid} cfg={RINGS[i]}
+                  opacity={focus === 'all' ? base : on ? 0.95 : base * 0.6} still={still} pointer={pointer} />
+              </Oriented>
+            );
+          })}
         </Oriented>
       </Canvas>
     </div>

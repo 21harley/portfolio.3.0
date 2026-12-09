@@ -35,7 +35,7 @@ function Roles() {
   );
 }
 
-export default function Home({ patterns, onPatternsChange, orientation, onOrientationChange }) {
+export default function Home({ patterns, onPatternsChange, orientation, onOrientationChange, ring, onRingChange }) {
   const { t } = useTranslation();
   const desktop = useIsDesktop();
 
@@ -53,7 +53,8 @@ export default function Home({ patterns, onPatternsChange, orientation, onOrient
       </div>
       {/* Sin teclado ni pantalla grande no tiene sentido: solo en PC */}
       {desktop && <MandalaTerminal patterns={patterns} onChange={onPatternsChange}
-        orientation={orientation} onOrientationChange={onOrientationChange} />}
+        orientation={orientation} onOrientationChange={onOrientationChange}
+        ring={ring} onRingChange={onRingChange} />}
     </section>
   );
 }

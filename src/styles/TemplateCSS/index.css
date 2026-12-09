@@ -133,8 +133,7 @@ body, input, button, textarea, select, a {
 /* Terminales simuladas: siempre oscuras, también con el tema claro (no existen terminales
    blancas). Se fijan los valores del tema oscuro, los mismos de App.jsx. */
 .terminal-palette,
-.mandala-terminal,
-.mandala-help{
+.mandala-terminal{
     --color-background-cero: #0f1014;
     --color-background-one: #1b1d25;
     --color-background-two: #444856;
@@ -142,6 +141,8 @@ body, input, button, textarea, select, a {
     --color-background-four: #929ab1;
     --color-background-five: #2c303a;
     --term-accent: #3ddc84;   /* verde de prompt, cursor y elemento activo */
+    --matrix: #00ff41;        /* anillo concreto elegido (también en la mandala) */
+    --tour: #c9a54e;          /* guía del botón ?: amarillo apagado para no opacar la terminal */
     color: var(--color-background-three);
     color-scheme: dark;
 }

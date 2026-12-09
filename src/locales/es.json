@@ -11,7 +11,7 @@
     "themeDark": "Cambiar a tema oscuro"
   },
   "home": {
-    "intro": "Hola, mucho gusto :D, sé bienvenido a mi Portafolio, espero puedas conocerme mejor y ver mis proyectos.",
+    "intro": "¡Hola! Te doy la bienvenida a mi portafolio. Aquí puedes conocerme un poco mejor y explorar los proyectos en los que he trabajado.",
     "roles": [
       "Desarrollador Full Stack",
       "Desarrollador Web Frontend",
@@ -20,7 +20,7 @@
     "scroll": "Scroll >>>"
   },
   "about": {
-    "text": "Soy un Ingeniero en Informática y Desarrollador Full Stack con una sólida base autodidacta y experiencia en entornos de trabajo tanto presenciales como remotos. Especializado en los ecosistemas React/Next y Vue/Laravel. Mi perfil combina el desarrollo técnico con habilidades de diseño de UI (Figma) y experiencia docente en lenguajes como C/C++, Java y JavaScript. Me enfoco en escribir código limpio y escalable, y en resolver problemas complejos de manera eficiente.",
+    "text": "Soy Ingeniero en Informática y trabajo como desarrollador Full Stack. Buena parte de lo que sé lo aprendí por cuenta propia, y he colaborado con equipos tanto presenciales como remotos. Desarrollo principalmente con React/Next y Vue/Laravel, y diseño interfaces en Figma. También he impartido clases de programación en C/C++, Java y JavaScript. Me interesa construir software fácil de mantener, capaz de crecer junto con cada proyecto.",
     "cv": "Descarga CV",
     "photoAlt": "Foto de John Llanes",
     "cvView": "Ver CV",
@@ -137,17 +137,28 @@
     "resetDone": "Mandala restaurada.",
     "reset": "Restaurar mandala",
     "help": "Ayuda",
-    "helpTitle": "¿Cómo funciona?",
-    "close": "Cerrar",
-    "helpSteps": [
-      "Elige el anillo en \"$ anillo\": 1 (interior), 2, 3 (exterior) o * para todos. Esa elección vale tanto para los símbolos como para la guía de ejes.",
-      "Escribe una serie de símbolos, por ejemplo <> o {}, y pulsa Enter: se repite hasta cubrir el anillo.",
-      "Solo se aceptan símbolos como ! # $ % & * + - / < > = ? @ [ ] { } ~ y espacios: nada de letras, números ni caracteres de otros idiomas.",
-      "La guía de ejes (X rojo, Y verde, Z azul, como la de Blender) fija desde dónde empieza a girar la mandala: arrástrala con el ratón para inclinarla.",
-      "Haz clic en (X), (Y) o (Z) para ver la mandala de frente a ese eje; (Z) la deja de frente. Con la guía seleccionada también puedes usar las flechas del teclado.",
-      "Con * la guía mueve la mandala entera; con 1, 2 o 3 inclina solo ese anillo, sumado a la orientación general.",
-      "El botón ↺ devuelve la mandala original (símbolos y orientación). Tu diseño se guarda en este navegador."
-    ],
-    "gizmo": "Orientación de la mandala: arrastra para girarla, clic en X, Y o Z para verla de frente a ese eje, o usa las flechas del teclado."
+    "gizmo": "Orientación de la mandala: arrastra para girarla, clic en X, Y o Z para verla de frente a ese eje, o usa las flechas del teclado.",
+    "parts": {
+      "reset": {
+        "title": "Restaurar",
+        "text": "Devuelve la mandala original: símbolos y orientación. Tus cambios se guardan en este navegador."
+      },
+      "gizmo": {
+        "title": "Guía de ejes",
+        "text": "Arrástrala para inclinar la mandala. Haz clic en (X), (Y) o (Z) para verla de frente a ese eje, o usa las flechas del teclado. Con * mueve la mandala entera; con 1, 2 o 3, solo ese anillo."
+      },
+      "rings": {
+        "title": "Anillo",
+        "text": "Elige a qué anillo se aplican los símbolos y la guía de ejes: 1 (interior), 2, 3 (exterior) o * para todos. El anillo elegido se ilumina en verde."
+      },
+      "log": {
+        "title": "Registro",
+        "text": "Muestra el resultado de cada comando y los avisos de error."
+      },
+      "prompt": {
+        "title": "Símbolos",
+        "text": "Escribe símbolos como <> o {} y pulsa Enter: se repiten hasta cubrir el anillo. Solo se aceptan símbolos (! # $ % & * + - / < > = ? @ [ ] { } ~) y espacios."
+      }
+    }
   }
 }
