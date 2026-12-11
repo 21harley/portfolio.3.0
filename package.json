@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test \"src/**/*.test.js\"",
+    "test": "node --test \"src/**/*.test.js\" \"worker/**/*.test.js\"",
     "cf:dev": "vite build && wrangler dev",
     "deploy": "vite build && wrangler deploy"
   },

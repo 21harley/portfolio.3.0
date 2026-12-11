@@ -188,7 +188,10 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
+    transition: opacity 0.5s ease;
 }
+/* Con el sistema solar del pie a la vista, la mandala grande se desvanece */
+.solar-in-view .mandala-3d { opacity: 0; }
 /* El contenido va encima y las secciones dejan ver el fondo */
 #root > main,
 #root > footer { position: relative; z-index: 1; }

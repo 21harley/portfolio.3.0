@@ -160,5 +160,25 @@
         "text": "Escribe símbolos como <> o {} y pulsa Enter: se repiten hasta cubrir el anillo. Solo se aceptan símbolos (! # $ % & * + - / < > = ? @ [ ] { } ~) y espacios."
       }
     }
+  },
+  "solar": {
+    "camera": "cámara",
+    "fixed": "fija",
+    "comets": "cometas",
+    "planet": "planeta",
+    "which": "Planeta a seguir",
+    "planets": [
+      "Mercurio",
+      "Venus",
+      "Tierra",
+      "Marte",
+      "Júpiter",
+      "Saturno",
+      "Urano",
+      "Neptuno"
+    ],
+    "asteroids": "asteroides",
+    "inside": "dentro",
+    "amount": "astros"
   }
 }

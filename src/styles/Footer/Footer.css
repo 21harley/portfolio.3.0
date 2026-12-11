@@ -44,3 +44,44 @@
         margin: 0 auto;
     }
 }
+/* Arte del sistema solar (la mandala grande se oculta mientras se ve: .solar-in-view). */
+.solar-art{
+    position: relative;
+    height: 440px; /* provisional: SolarArt lo ajusta al 75 % de la sección de contacto */
+}
+.solar-art canvas{ pointer-events: none; }
+/* Botones de cámara: mismo estilo que el selector de anillo de la terminal */
+.solar-art__cam{
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 0.8rem;
+}
+.solar-art__cam select{
+    height: 24px;
+    border: 1px solid var(--color-background-two);
+    border-radius: 6px;
+    background-color: var(--color-background-cero);
+    color: var(--color-background-three);
+    font: inherit;
+}
+.solar-art__canvas{ position: absolute; inset: 0; }
+/* Barra de astros (cuántos entran) y conteo: misma línea de terminal, abajo */
+.solar-art__radar{
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    margin: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 0.8rem;
+}
+.solar-art__meter{ color: var(--term-accent); letter-spacing: 2px; }
+.solar-art__radar label{ color: var(--term-accent); font-weight: 700; }
+.solar-art__radar input[type="range"]{ width: 120px; accent-color: var(--term-accent); cursor: pointer; }

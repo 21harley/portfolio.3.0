@@ -8,14 +8,16 @@
     <meta name="author" content="John Harley Llanes Escobar" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://johnllanes.dev/" />
-    <link rel="icon" type="image/jpeg" href="/img/harley-avatar.jpg" />
-    <link rel="apple-touch-icon" href="/img/harley-avatar.jpg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
     <meta name="theme-color" content="#0f1014" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 
-    <!-- Vista previa al compartir el enlace (LinkedIn, Facebook, Instagram DM, WhatsApp, X...).
-         Imagen 1200x630 = tarjeta grande. Tras cambiarla, refresca la caché en
-         linkedin.com/post-inspector y developers.facebook.com/tools/debug. -->
+    <!-- Vista previa al compartir el enlace. Por defecto (Facebook, LinkedIn, X, Google...) la
+         tarjeta horizontal 1200x630. El worker de Cloudflare (worker/og.js) la cambia según quién
+         pide la página: WhatsApp -> og-whatsapp.jpg 400x400 (miniatura cuadrada, ligera);
+         Telegram -> og-photo.jpg 960x1200 (foto vertical grande). Tras cambiarlas, refresca la caché
+         en linkedin.com/post-inspector, developers.facebook.com/tools/debug y @WebpageBot (Telegram). -->
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="John Llanes" />
     <meta property="og:url" content="https://johnllanes.dev/" />

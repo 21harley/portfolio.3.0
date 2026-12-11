@@ -10,6 +10,7 @@ import { DEFAULT_PATTERNS, INITIAL_ORIENTATION, isAllowed, parseOrientation } fr
 
 // three.js va en un chunk aparte: no bloquea la primera carga.
 const Mandala3D = lazy(() => import('./components/Mandala3D.jsx'));
+const SolarArt = lazy(() => import('./components/SolarArt.jsx'));
 
 // Patrones guardados desde la terminal; si no son válidos se usan los de por defecto.
 function savedPatterns() {
@@ -50,6 +51,11 @@ export default function App() {
   // Anillo elegido en la terminal: 'all' o 0..2. El elegido se pinta de verde Matrix.
   const [ring, setRing] = useState('all');
   const [orientation, setOrientation] = useState(savedOrientation);
+  // Con el sistema solar del pie a la vista, la mandala grande se desvanece (CSS) y se pausa.
+  const [solarInView, setSolarInView] = useState(false);
+  useEffect(() => {
+    document.documentElement.classList.toggle('solar-in-view', solarInView);
+  }, [solarInView]);
   const changeOrientation = (next) => {
     localStorage.setItem('mandala-orientation', JSON.stringify(next));
     setOrientation(next);
@@ -78,7 +84,7 @@ export default function App() {
   return (
     <>
       <Suspense fallback={null}>
-        <Mandala3D color={dark ? '#dfe3ff' : '#000000'} peak={dark ? '#ffffff' : '#000000'} vivid={!dark} still={reduced} patterns={patterns} orientation={orientation}
+        <Mandala3D color={dark ? '#dfe3ff' : '#000000'} peak={dark ? '#ffffff' : '#000000'} vivid={!dark} still={reduced} patterns={patterns} orientation={orientation} paused={solarInView}
           focus={ring} focusColor={dark ? '#00ff41' : '#008f11'} />
       </Suspense>
       <Header dark={dark} onToggleTheme={toggleTheme} />
@@ -92,7 +98,12 @@ export default function App() {
           <Minigame />
         </article>
       </main>
-      <Contact />
+      <Contact>
+        {/* Arte del pie: sistema solar de caracteres; la terminal no lo controla. */}
+        <Suspense fallback={<div className="solar-art" />}>
+          <SolarArt color={dark ? '#dfe3ff' : '#000000'} peak={dark ? '#ffffff' : '#000000'} vivid={!dark} still={reduced} onView={setSolarInView} />
+        </Suspense>
+      </Contact>
     </>
   );
 }

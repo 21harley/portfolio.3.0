@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'motion/react';
+import { motion, useInView } from 'motion/react';
 import { SocialLinks } from './icons.jsx';
 import MandalaTerminal from './MandalaTerminal.jsx';
 import { useIsDesktop } from './useIsDesktop.js';
@@ -9,14 +9,17 @@ function Roles() {
   const { t } = useTranslation();
   const roles = t('home.roles', { returnObjects: true });
   const [current, setCurrent] = useState(0);
+  const ref = useRef(null);
+  const inView = useInView(ref); // fuera de pantalla no rota (ni re-renderiza)
 
   useEffect(() => {
+    if (!inView) return;
     const id = setInterval(() => setCurrent((c) => (c + 1) % roles.length), 2500);
     return () => clearInterval(id);
-  }, [roles.length]);
+  }, [roles.length, inView]);
 
   return (
-    <h3 id="title" className="roles">
+    <h3 ref={ref} id="title" className="roles">
       {roles.map((role, i) => {
         const on = i === current;
         return (

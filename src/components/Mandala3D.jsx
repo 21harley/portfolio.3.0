@@ -13,7 +13,7 @@ const FONT_PX = 16;
 const CELL = FONT_PX * 2;   // lado del cuadro de cada glifo (px)
 const P = 16;               // partículas por carácter
 const HOVER_PX = 40;        // distancia del ratón que dispara el efecto
-const BURST_S = 1.1;        // duración total: dispersión + regreso
+export const BURST_S = 1.1; // duración total: dispersión + regreso
 const HIDDEN_Z = 1e4;       // partículas inactivas: detrás de la cámara
 // Fase binaria: alrededor de la máxima dispersión cada partícula crece hasta ser un 0 o un 1
 // y vuelve a encogerse en partícula antes de rehacer el carácter (fracciones de BURST_S).
@@ -69,7 +69,9 @@ const tint = new Color();
 const from = new Color();
 const v = new Vector3();
 
-function Ring({ chars, radiusPx, color, peak, vivid, cfg, opacity, still, pointer }) {
+// fade: baja la opacidad al hacer scroll (fondo principal). hit: ref que, puesto a true,
+// deshace en partículas todo el anillo (choques del arte del pie).
+export function Ring({ chars, radiusPx, color, peak, vivid, cfg, opacity, still, pointer, fade = true, hit }) {
   const tilt = useRef();
   const spin = useRef();
   const meshes = useRef({});
@@ -181,18 +183,41 @@ function Ring({ chars, radiusPx, color, peak, vivid, cfg, opacity, still, pointe
 
   useFrame((_, rawDt) => {
     const dt = Math.min(rawDt, 0.05);
-    const max = document.documentElement.scrollHeight - window.innerHeight;
+    // Progreso del scroll solo si el anillo lo usa (fondo principal): leer scrollHeight en cada
+    // fotograma puede forzar un recálculo de la página, y el arte del pie tiene ~40 anillos.
+    const max = fade ? document.documentElement.scrollHeight - window.innerHeight : 0;
     const p = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
     // Arriba (p=0) el anillo queda plano frente a la cámara: giro 2D. Al bajar se inclina en 3D.
     tilt.current.rotation.x += (cfg.tilt[0] * p - tilt.current.rotation.x) * 0.1;
     tilt.current.rotation.y += (cfg.tilt[1] * p - tilt.current.rotation.y) * 0.1;
     if (!still) spin.current.rotation.z += cfg.spin * dt;
     // Al salir del inicio baja a la mitad de opacidad para no competir con el texto.
-    const alpha = opacity * (1 - 0.5 * Math.min(p * 4, 1));
+    const alpha = fade ? opacity * (1 - 0.5 * Math.min(p * 4, 1)) : opacity;
     mats.current.forEach((m) => m && (m.opacity = alpha));
 
     if (still) return;
     const { home, pos, vel, age } = particles;
+
+    // Deshace un carácter en partículas con su velocidad de dispersión.
+    const burst = (it, i) => {
+      age[i] = 0;
+      placeChar(it, false);
+      for (let j = 0; j < P; j++) {
+        const o = (i * P + j) * 3;
+        particles.bit[i * P + j] = Math.random() < 0.5 ? 0 : 1;
+        tint.setHSL(Math.random(), 0.95, 0.5).toArray(particles.hue, (i * P + j) * 3);
+        const dx = home[o] - it.x * k, dy = home[o + 1] - it.y * k;
+        const len = Math.hypot(dx, dy) || 1;
+        const dist = (25 + Math.random() * 45) * k;
+        vel[o] = (dx / len + (Math.random() - 0.5)) * dist;
+        vel[o + 1] = (dy / len + (Math.random() - 0.5)) * dist;
+        vel[o + 2] = (Math.random() - 0.5) * 80 * k;
+      }
+    };
+    if (hit?.current) {
+      hit.current = false;
+      items.forEach((it, i) => age[i] < 0 && burst(it, i));
+    }
 
     // ¿El ratón está cerca de algún carácter? -> se deshace en partículas.
     if (pointer.current.active) {
@@ -203,19 +228,7 @@ function Ring({ chars, radiusPx, color, peak, vivid, cfg, opacity, still, pointe
         const sx = ((v.x + 1) / 2) * size.width;
         const sy = ((1 - v.y) / 2) * size.height;
         if (Math.hypot(sx - pointer.current.x, sy - pointer.current.y) > HOVER_PX) return;
-        age[i] = 0;
-        placeChar(it, false);
-        for (let j = 0; j < P; j++) {
-          const o = (i * P + j) * 3;
-          particles.bit[i * P + j] = Math.random() < 0.5 ? 0 : 1;
-          tint.setHSL(Math.random(), 0.95, 0.5).toArray(particles.hue, (i * P + j) * 3);
-          const dx = home[o] - it.x * k, dy = home[o + 1] - it.y * k;
-          const len = Math.hypot(dx, dy) || 1;
-          const dist = (25 + Math.random() * 45) * k;
-          vel[o] = (dx / len + (Math.random() - 0.5)) * dist;
-          vel[o + 1] = (dy / len + (Math.random() - 0.5)) * dist;
-          vel[o + 2] = (Math.random() - 0.5) * 80 * k;
-        }
+        burst(it, i);
       });
     }
 
@@ -301,7 +314,8 @@ function Oriented({ orientation, still, children }) {
 
 // Fondo decorativo: fijo, sin eventos de puntero (no bloquea clics ni scroll) y oculto a
 // lectores de pantalla. El ratón se lee desde window solo para el efecto de partículas.
-export default function Mandala3D({ color, peak, vivid, still, patterns, orientation, focus = 'all', focusColor }) {
+// paused: no se ve (el arte del pie la oculta) -> deja de renderizar fotogramas.
+export default function Mandala3D({ color, peak, vivid, still, patterns, orientation, focus = 'all', focusColor, paused }) {
   const mobile = window.innerWidth <= 660;
   // Mismo tamaño en teléfono que en PC: los anillos llenan el espacio de arriba y abajo del inicio.
   const radii = [300, 385, 470];
@@ -346,7 +360,7 @@ export default function Mandala3D({ color, peak, vivid, still, patterns, orienta
 
   return (
     <div ref={box} className="mandala-3d" aria-hidden="true">
-      <Canvas camera={{ position: [0, 0, 10], fov: 50 }} dpr={[1, 2]} gl={{ alpha: true }}>
+      <Canvas camera={{ position: [0, 0, 10], fov: 50 }} dpr={[1, 2]} gl={{ alpha: true }} frameloop={paused ? 'demand' : 'always'}>
         <Oriented orientation={orientation.all} still={still}>
           {patterns.map((chars, i) => {
             // Anillo elegido en la terminal: verde Matrix y más visible; los demás se atenúan.

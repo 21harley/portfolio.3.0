@@ -4,8 +4,12 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "potafolio-3",
   "compatibility_date": "2026-12-01",
+  // Solo "/" pasa por el worker: cambia og:image para WhatsApp y Telegram (worker/og.js).
+  "main": "./worker/index.js",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/"]
   }
 }

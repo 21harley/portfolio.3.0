@@ -160,5 +160,25 @@
         "text": "Type symbols like <> or {} and press Enter: they repeat until they cover the ring. Only symbols (! # $ % & * + - / < > = ? @ [ ] { } ~) and spaces are accepted."
       }
     }
+  },
+  "solar": {
+    "camera": "camera",
+    "fixed": "fixed",
+    "comets": "comets",
+    "planet": "planet",
+    "which": "Planet to follow",
+    "planets": [
+      "Mercury",
+      "Venus",
+      "Earth",
+      "Mars",
+      "Jupiter",
+      "Saturn",
+      "Uranus",
+      "Neptune"
+    ],
+    "asteroids": "asteroids",
+    "inside": "inside",
+    "amount": "objects"
   }
 }

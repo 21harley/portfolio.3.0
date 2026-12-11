@@ -83,7 +83,14 @@ export default function About() {
     <motion.section id="about-me" className="container container-about-me" {...reveal}>
       <h2>{t('nav.about')}</h2>
       <div className="container-img-about-me">
-        <img src="/img/harley-avatar.jpg" alt={t('about.photoAlt')} className="img-about-me" />
+        {/* Se muestra a 230 px en PC y 150 px en móvil: el navegador elige el WebP justo para
+            su pantalla y densidad (p. ej. 320 px en un móvil 2x). JPG solo si no hay WebP. */}
+        <picture>
+          <source type="image/webp" sizes="(max-width: 660px) 150px, 230px"
+            srcSet="/img/harley-160.webp 160w, /img/harley-240.webp 240w, /img/harley-320.webp 320w, /img/harley-480.webp 480w" />
+          <img src="/img/harley-avatar.jpg" alt={t('about.photoAlt')} className="img-about-me"
+            width="230" height="230" loading="lazy" decoding="async" />
+        </picture>
       </div>
       <p className="container-about-me__p">{t('about.text')}</p>
       <div className="cv-actions">
